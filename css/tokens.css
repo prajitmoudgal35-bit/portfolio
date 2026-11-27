@@ -10,9 +10,9 @@
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
   --color-paper: oklch(16% 0.006 70); --color-paper-2: oklch(19.5% 0.007 70); --color-paper-3: oklch(24% 0.008 70);
   --color-ink: oklch(94% 0.012 85); --color-ink-2: oklch(84% 0.01 85); --color-muted: oklch(70% 0.012 80);
-  --color-rule: oklch(32% 0.008 70); --color-dust: oklch(82% 0.045 75); --color-scrim: oklch(10% 0.004 70 / 0.94);
+  --color-rule: oklch(32% 0.008 70); --color-dust: oklch(82% 0.045 75); --color-chalk: oklch(94% 0.008 90 / 0.92); --color-scrim: oklch(10% 0.004 70 / 0.94);
   --color-accent: oklch(80% 0.13 72); --color-accent-ink: oklch(18% 0.02 70); --color-focus: oklch(80% 0.13 72); --color-ng: oklch(68% 0.14 30);
-  --font-display: "Gloock", ui-serif, serif; --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Gloock", ui-serif, serif; --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: "JetBrains Mono", ui-monospace, monospace; --font-chalk: "Schoolbell", "Comic Sans MS", cursive;
   --radius-card: 2px; --radius-phone: 28px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.02em;
 }

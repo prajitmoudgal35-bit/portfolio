@@ -8,6 +8,7 @@
 /* Hallmark · waive 79 · .reel__top on every reel page ends at the title, and the next block, .reel__hero, is the film or app at full container width starting about 60px below it · the reel is a title slate followed by the film owning its own screen, so the gap the gate measures is the film itself */
 /* Hallmark · finish-review: subagent · 8 findings · 8 resolved (T.R.A.C.E. sized to its column, films own a full screen, CIRCUIT phone beside its title, timecode off the work, grid fades out, phone tables stack, Axiom lead frame spans two, closing line rewritten) · gap: none */
 /* answered: the mono outlier (JetBrains Mono) carries one role, the timecode, because timecode is the material of a film */
+/* Hallmark · waive 37 · Schoolbell sets one chalk note on the intro, the line written beside the mascot hanging off Moudgal on the first visit · chalk handwriting was asked for by name, and the face is used nowhere else */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -367,4 +368,15 @@ body { position: relative; } /* so the body's sideways clip also holds the masco
 @keyframes mascot-catch { 0% { transform: rotate(0); } 9% { transform: rotate(34deg); } 22% { transform: rotate(-27deg); } 36% { transform: rotate(19deg); } 50% { transform: rotate(-12deg); } 64% { transform: rotate(7deg); } 78% { transform: rotate(-4deg); } 90% { transform: rotate(2deg); } 100% { transform: rotate(-5deg); } }
 @keyframes mascot-catch-l { 0% { transform: rotate(0); } 9% { transform: rotate(-34deg); } 22% { transform: rotate(27deg); } 36% { transform: rotate(-19deg); } 50% { transform: rotate(12deg); } 64% { transform: rotate(-7deg); } 78% { transform: rotate(4deg); } 90% { transform: rotate(-2deg); } 100% { transform: rotate(-5deg); } }
 @keyframes mascot-twirl { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+/* the chalk introduction: small handwriting written out line by line, then the arrow drawn to him */
+.chalk { position: absolute; z-index: var(--z-sticky); pointer-events: none; margin: 0; max-width: none; white-space: nowrap;
+  font-family: var(--font-chalk); font-size: var(--text-md); line-height: 1.35; color: var(--color-chalk); filter: url(#chalk); transform: rotate(-2deg); }
+.chalk__line { display: block; }
+.chalk__arrow { position: absolute; z-index: var(--z-sticky); pointer-events: none; overflow: visible; }
+.chalk__arrow path { fill: none; stroke: var(--color-chalk); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.chalk.is-writing .chalk__line { clip-path: inset(0 100% 0 0); animation: chalk-write 560ms linear calc(var(--i) * 620ms + 200ms) forwards; }
+.chalk__arrow.is-writing path { stroke-dashoffset: 1; animation: chalk-draw 520ms var(--ease-out) 2100ms forwards; }
+@keyframes chalk-write { to { clip-path: inset(0 -4% 0 0); } }
+@keyframes chalk-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .chalk.is-writing .chalk__line { clip-path: none; animation: none; } .chalk__arrow.is-writing path { stroke-dashoffset: 0; animation: none; } }
 @media (prefers-reduced-motion: reduce) { .mascot__swing, .mascot.is-waving .mascot__arm, .mascot svg, .mascot__arm, .mascot__leg--l, .mascot__leg--r { animation: none !important; } }

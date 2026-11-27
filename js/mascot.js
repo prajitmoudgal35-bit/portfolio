@@ -8,6 +8,7 @@
 // Reels take leap, abseil, hop and drop in turn, in the order of the index, so neighbours never match. When nothing has moved for a while he waves.
 // Under reduced motion he simply appears in place.
 import { PROJECTS } from './data/projects.js';
+import { createNote } from './note.js';
 
 const W = 26, VB = 32, HAND = [16, 3];                       // rendered width, viewBox width, hand in viewBox units
 const S = W / VB, H = Math.round(44 * S), IDLE_MS = 8000, CATCH_MS = 1900;
@@ -39,7 +40,7 @@ export function createMascot() {
   document.body.append(el);
   const swing = el.querySelector('.mascot__swing'), thread = el.querySelector('.mascot__thread');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ctx = document.createElement('canvas').getContext('2d');
+  const ctx = document.createElement('canvas').getContext('2d'), note = createNote();
   let target = null, ends = [], timer = 0, idle = 0, calm = 0, gen = 0, running = false, anims = [];
 
   // the letter's rightmost foot: draw the glyph once, read its lowest row of ink, take the last stroke there.
@@ -162,6 +163,7 @@ export function createMascot() {
       if (!await play(el, kf, { duration: ms, easing: 'cubic-bezier(0.33, 0.1, 0.5, 1)' })) return;
       settle(g, 'is-landed', ...(dir > 0 ? ['is-from-left'] : []));
       if (!waveAfter) return;
+      note.show(b, () => ok(g));                              // first landing on the intro: the chalk introduction
       await wait(650);
       if (!ok(g)) return;
       el.classList.add('is-waving');
@@ -220,7 +222,7 @@ export function createMascot() {
     if (!b) return;
     place(b);
     el.hidden = false;
-    if (still) return;
+    if (still) { if (key === 'intro') note.show(b); return; }
     const g = gen, how = entranceFor(key);
     el.dataset.entrance = how;
     running = true;
@@ -235,14 +237,14 @@ export function createMascot() {
     wide = innerWidth;
     const p = grip(); if (!p) return;
     if (running) stop();
-    place(p);
+    place(p); note.place(p);
   });
 
   return {
     // called before a page swap: he lets go and leaves with the old page
     lift() {
       clearTimeout(timer); stop();
-      el.hidden = true;
+      el.hidden = true; note.hide();
     },
     // called after the new page mounts: wait for its heading to finish rising, then make his entrance
     land(h1, key) {
