@@ -1,0 +1,6 @@
+# too big for git (over 100 MB): published as GitHub Release files, see REMOTE in js/data/media.js
+media/axiom/final-axiom-final-v2.mp4
+media/flair/gameplay.h264.mp4
+# local tooling, not part of the site
+.claude/
+.hallmark/
