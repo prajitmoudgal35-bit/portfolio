@@ -1,14 +1,15 @@
 // The background of the intro and the index: dust hanging in a dark room, drifting on its own.
 // A soft light follows the cursor and the motes inside it catch it; ripple(x, y) sends a ring of air
-// through them. Under reduced motion it draws once and holds still.
+// through them, and gust(x, y, dx, dy) blows a cone of air through them from a point. Under reduced motion it draws once and holds still.
 const DUST = { density: 5200, min: 120, max: 420, bokeh: 0.07 };
 const LIGHT = { radius: 0.34, ease: 3.2, glow: 0.11 }; // radius as a share of the short side; ease per second
 const RIPPLE = { push: 260, speed: 700, width: 60, decay: 0.9, life: 2.4, max: 3, flash: 0.5 };
+const GUST = { push: 520, speed: 420, width: 150, spread: 0.32, decay: 1.1, life: 3, flash: 0.35 }; // spread: the cone's half-width per px travelled
 
 export function createDust(canvas) {
   const g = canvas.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w = 0, h = 0, R = 1, motes = [], rings = [], raf = 0, last = 0, on = true;
+  let w = 0, h = 0, R = 1, motes = [], rings = [], gusts = [], raf = 0, last = 0, on = true;
   let lx = 0, ly = 0, tx = 0, ty = 0, cursor = false, lit = '', sprite = null;
 
   // one soft dot, drawn once and stamped for every mote
@@ -62,6 +63,7 @@ export function createDust(canvas) {
     const k = 1 - Math.exp(-LIGHT.ease * dt);
     lx += (tx - lx) * k; ly += (ty - ly) * k;
     for (let i = rings.length - 1; i >= 0; i--) if (t - rings[i].t > RIPPLE.life) rings.splice(i, 1);
+    for (let i = gusts.length - 1; i >= 0; i--) if (t - gusts[i].t > GUST.life) gusts.splice(i, 1);
     const drag = Math.exp(-2.4 * dt), fade = Math.exp(-3 * dt);
     for (const m of motes) {
       for (const ring of rings) {
@@ -72,6 +74,17 @@ export function createDust(canvas) {
           m.vx += (dx / d) * RIPPLE.push * s * m.z * dt * 4; m.vy += (dy / d) * RIPPLE.push * s * m.z * dt * 4;
           m.flash = Math.max(m.flash, RIPPLE.flash * s * m.z);
         }
+      }
+      for (const g of gusts) {
+        // a puff of breath: a soft front travelling along the cone, pushing motes the way it blows
+        const age = t - g.t, rx = m.x - g.x, ry = m.y - g.y, along = rx * g.dx + ry * g.dy;
+        if (along <= 0) continue;
+        const across = Math.abs(rx * g.dy - ry * g.dx), u = (along - GUST.speed * age) / GUST.width;
+        if (u < -2.5 || u > 2.5) continue;
+        const cone = Math.exp(-(across * across) / (2 * (20 + along * GUST.spread) ** 2));
+        const s = Math.exp(-u * u) * cone * Math.exp(-age / GUST.decay);
+        m.vx += g.dx * GUST.push * s * m.z * dt * 4; m.vy += g.dy * GUST.push * s * m.z * dt * 4;
+        m.flash = Math.max(m.flash, GUST.flash * s * m.z);
       }
       m.vx *= drag; m.vy *= drag; m.flash *= fade;
       // a slow wander, a touch of rise, nearer motes moving more (parallax)
@@ -97,6 +110,12 @@ export function createDust(canvas) {
       if (still || !on) return;
       if (rings.length >= RIPPLE.max) rings.shift();
       rings.push({ x, y, t: performance.now() / 1000 });
+    },
+    gust(x, y, dx, dy) {
+      if (still || !on) return;
+      const n = Math.hypot(dx, dy) || 1;
+      gusts.push({ x, y, dx: dx / n, dy: dy / n, t: performance.now() / 1000 });
+      wake();
     },
     setActive(active) {
       on = active;

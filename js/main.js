@@ -1,11 +1,11 @@
 // The shell: a hash router (#/ intro, #/work index, #/work/<slug> a reel), the letterbox cut between pages,
-// the lit dust behind the intro and the index, its ripple, the running timecode, and the mascot on the headings.
+// the lit dust behind the intro and the index, its ripple, the running timecode, and Prajit's portrait in the corner.
 import { createDust } from './dust.js';
-import { createMascot } from './mascot.js';
 import { renderIntro } from './intro.js';
 import { renderHome } from './home.js';
 import { renderProject } from './project.js';
-import { still } from './ui.js';
+import { still, stage } from './ui.js';
+import { createPortrait } from './portrait.js';
 
 const gsap = window.gsap && window.ScrollTrigger ? window.gsap : null;
 if (gsap) gsap.registerPlugin(window.ScrollTrigger);
@@ -13,11 +13,12 @@ if (gsap) gsap.registerPlugin(window.ScrollTrigger);
 const view = document.getElementById('view');
 const grid = createDust(document.getElementById('grid'));
 const box = document.querySelector('.letterbox');
-const mascot = createMascot();
+const portrait = createPortrait({ dust: grid });
+stage.cue = portrait.cue;
 const tc = document.querySelector('.timecode');
 const navLinks = [...document.querySelectorAll('.wordmark, .nav__links a[href^="#/"]')];
 const back = document.querySelector('.nav__back');
-let current = null, cleanup = null, first = true;
+let current = null, cleanup = null, first = true, visit = 0;
 
 function route() {
   const hash = location.hash.replace(/^#/, '') || '/';
@@ -33,8 +34,9 @@ async function go() {
   if (/^#[\w-]+$/.test(hash) && current) return; // an in-page anchor, not a route
   const next = route();
   const animate = !first && !still;
+  const project = next.key === 'work' && location.hash !== '#/work';
+  portrait.reset(project);                          // a project chosen: he goes down out of frame as the cut starts
   if (animate) { box.classList.remove('is-opening'); box.classList.add('is-closed'); await wait(320); }
-  mascot.lift();
   cleanup?.(); window.ScrollTrigger?.getAll().forEach((t) => t.kill());
   view.replaceChildren(next.page.el);
   scrollTo(0, 0);
@@ -47,7 +49,8 @@ async function go() {
   navLinks.forEach((a) => (a.getAttribute('href') === here ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   cleanup = next.page.mount(gsap) || null;
   window.ScrollTrigger?.refresh();
-  mascot.land(view.querySelector('h1'), next.key === 'intro' ? 'intro' : location.hash);
+  const token = ++visit;
+  if (next.key === 'intro') portrait.introduce(() => token === visit);
   if (!first) view.focus({ preventScroll: true });
   if (animate) { box.classList.add('is-opening'); box.classList.remove('is-closed'); }
   current = next; first = false;
@@ -60,6 +63,7 @@ document.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || document.body.dataset.page === 'reel') return;
   if (e.target.closest('a, button, input, select, textarea, label, video, iframe, dialog, [data-action]')) return;
   grid.ripple(e.clientX, e.clientY);
+  portrait.look(e.clientX, e.clientY, 1200);
 });
 
 // Timecode: where you are in the page, read as a film's running time at 24 frames a second.

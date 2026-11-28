@@ -2,7 +2,7 @@
 // The work always sits on the plain page colour, at its true aspect, untouched.
 import { PROJECTS } from './data/projects.js';
 import { SIZES } from './data/media.js';
-import { h, maskHead, reveal, shot, film, youtube, still } from './ui.js';
+import { h, maskHead, reveal, shot, film, youtube, still, stage } from './ui.js';
 import { openViewer } from './viewer.js';
 
 const head = (title, note) => h('div', { class: 'block__head' }, maskHead('h2', title, 'h-section'), note && h('p', { class: 'small fade-up' }, note));
@@ -51,7 +51,7 @@ const BLOCKS = {
         h('div', { class: 'compare__bar' }),
         h('input', { type: 'range', min: 0, max: 100, value: 50, 'aria-label': `Compare: ${b.before.label} against ${b.after.label}`, oninput: (e) => wrap.style.setProperty('--x', `${e.target.value}%`) })),
       h('div', { class: 'compare__labels' }, h('span', {}, `Left: ${b.before.label}`), h('span', {}, `Right: ${b.after.label}`)),
-      h('div', { class: 'compare__open' }, both.map((it, i) => h('button', { class: 'btn btn--ghost', type: 'button', onclick: () => openViewer(both, i) }, `View ${i ? 'right' : 'left'} full screen`))));
+      h('div', { class: 'compare__open' }, both.map((it, i) => h('button', { class: 'btn btn--ghost', type: 'button', onclick: (e) => stage.cue(e.currentTarget).then(() => openViewer(both, i)) }, `View ${i ? 'right' : 'left'} full screen`))));
     return h('section', { class: 'block' }, head(b.head, b.note), wrap);
   },
 
@@ -76,7 +76,7 @@ const BLOCKS = {
     };
     range.addEventListener('input', () => set(+range.value));
     side.addEventListener('click', () => { back = !back; side.setAttribute('aria-pressed', String(back)); side.textContent = back ? 'Show the front' : 'Show the back'; set(at); });
-    const full = h('button', { class: 'btn', type: 'button', onclick: () => openViewer(back ? backs : fronts, at - 1) }, 'View this stage full screen');
+    const full = h('button', { class: 'btn', type: 'button', onclick: (e) => stage.cue(e.currentTarget).then(() => openViewer(back ? backs : fronts, at - 1)) }, 'View this stage full screen');
     // warm the cache so scrubbing never waits on a thumbnail
     const warm = () => [...fronts, ...backs].forEach((it) => { const im = new Image(); im.src = it.thumb; });
     const sec = h('section', { class: 'block scrub', 'data-scrub': '' },

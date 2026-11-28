@@ -4,6 +4,9 @@ import { openViewer } from './viewer.js';
 
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// main.js points this at the portrait: he clicks the thing first, then the work opens
+export const stage = { cue: () => Promise.resolve() };
+
 export function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -29,7 +32,7 @@ const size = (path) => SIZES[path] || [];
 // An image that opens its original file full screen. `list` is the set the viewer can step through.
 export function shot(p, label, note, list, index, mark) {
   const [w, h2] = size(p.full);
-  const btn = h('button', { class: 'shot-btn', type: 'button', 'aria-label': `Open ${label || 'image'} full screen, original quality`, onclick: () => openViewer(list, index) },
+  const btn = h('button', { class: 'shot-btn', type: 'button', 'aria-label': `Open ${label || 'image'} full screen, original quality`, onclick: (e) => stage.cue(e.currentTarget).then(() => openViewer(list, index)) },
     h('img', { src: p.thumb, alt: label || '', width: w, height: h2, loading: 'lazy', decoding: 'async' }));
   return h('figure', { class: 'shot' }, btn, (label || note) && h('figcaption', {},
     label && h('span', { class: 'shot__label' }, label),
@@ -54,7 +57,7 @@ export function film(v, caption, label = 'film') {
   } else video.append(h('source', { src: url(v.src), type: 'video/mp4' }));
   const frame = h('div', { class: 'film__frame' }, video);
   const fig = h('figure', { class: 'film' }, frame);
-  const btn = h('button', { class: 'play', type: 'button', 'aria-label': `Play ${label}`, onclick: () => { video.play(); video.focus(); } });
+  const btn = h('button', { class: 'play', type: 'button', 'aria-label': `Play ${label}`, onclick: () => stage.cue(btn).then(() => { video.play(); video.focus(); }) });
   btn.innerHTML = `<span class="play__dot">${PLAY}</span>`;
   frame.append(btn);
   video.addEventListener('play', () => fig.classList.add('is-playing'));
@@ -65,13 +68,13 @@ export function film(v, caption, label = 'film') {
 // YouTube stays a still picture until someone presses play; only then does the player load.
 export function youtube(id, caption, label = 'film') {
   const box = h('div', { class: 'yt' }, h('img', { src: `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, alt: '', loading: 'lazy' }));
-  const btn = h('button', { class: 'play', type: 'button', 'aria-label': `Play ${label} (loads YouTube)`, onclick: () => {
+  const btn = h('button', { class: 'play', type: 'button', 'aria-label': `Play ${label} (loads YouTube)`, onclick: () => stage.cue(btn).then(() => {
     box.replaceChildren(h('iframe', {
       src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`,
       title: label, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowfullscreen: true,
     }));
     box.querySelector('iframe').focus();
-  } });
+  }) });
   btn.innerHTML = `<span class="play__dot">${PLAY}</span>`;
   box.append(btn);
   return h('figure', { class: 'film' }, box, caption && h('figcaption', {}, caption));

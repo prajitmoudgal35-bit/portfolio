@@ -8,7 +8,8 @@
 /* Hallmark · waive 79 · .reel__top on every reel page ends at the title, and the next block, .reel__hero, is the film or app at full container width starting about 60px below it · the reel is a title slate followed by the film owning its own screen, so the gap the gate measures is the film itself */
 /* Hallmark · finish-review: subagent · 8 findings · 8 resolved (T.R.A.C.E. sized to its column, films own a full screen, CIRCUIT phone beside its title, timecode off the work, grid fades out, phone tables stack, Axiom lead frame spans two, closing line rewritten) · gap: none */
 /* answered: the mono outlier (JetBrains Mono) carries one role, the timecode, because timecode is the material of a film */
-/* Hallmark · waive 37 · Schoolbell sets one chalk note on the intro, the line written beside the mascot hanging off Moudgal on the first visit · chalk handwriting was asked for by name, and the face is used nowhere else */
+/* Hallmark · waive 80 · div.portrait is Prajit himself, traced from his own photo in the page's ink, asked for by name · a portrait of the person behind the work, who looks at it with you, not a decorative illustration */
+/* Hallmark · waive 37 · Schoolbell sets one chalk note on the intro, "That's me" written beside his portrait on the first visit · chalk handwriting was asked for by name, and the face is used nowhere else */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -146,7 +147,7 @@ html.js .row:hover .row__more > span, html.js .row:focus-visible .row__more > sp
 .reel__no { color: var(--color-muted); margin-bottom: var(--space-sm); }
 .reel__title { font-size: var(--text-display); }
 .reel__title--long { font-size: var(--text-display-s); max-width: 22ch; }
-.reel__log { margin-top: var(--space-xl); } /* room under the title for the mascot to hang */
+.reel__log { margin-top: var(--space-xl); }
 .meta { display: grid; gap: var(--space-sm); margin: 0; }
 .meta div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-md); }
 .meta dt { color: var(--color-muted); font-size: var(--text-sm); }
@@ -320,63 +321,49 @@ td:first-child { color: var(--color-ink); }
 .name-mark { font-family: var(--font-display); }
 .strip .shot.is-away { visibility: hidden; }
 
-/* the mascot: ink lines and paper fill, like the rest of the page; he hangs from his hand and swings a little */
-body { position: relative; } /* so the body's sideways clip also holds the mascot */
-.mascot { position: absolute; left: 0; top: 0; z-index: var(--z-sticky); pointer-events: none; color: var(--color-ink); }
-.mascot[hidden] { display: none; }
-.mascot svg { display: block; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; transform-origin: 50% 7%; }
-.mascot__fill { fill: var(--color-paper); }
-.mascot__dot { fill: currentColor; stroke: none; }
-.mascot__oh { display: none; fill: currentColor; stroke: none; }
-.mascot__swing { transform-box: view-box; transform-origin: 16px 3px; animation: mascot-swing 3.2s var(--ease-in-out) infinite alternate; }
-.mascot__arm { transform-box: view-box; transform-origin: 23.4px 20.5px; }
-.mascot__leg--l { transform-box: view-box; transform-origin: 13px 29.5px; }
-.mascot__leg--r { transform-box: view-box; transform-origin: 19px 29.5px; }
-.mascot__eye { transform-box: fill-box; transform-origin: center; transition: transform var(--dur-micro) var(--ease-out); }
-.mascot.is-waving .mascot__arm { animation: mascot-wave 1.4s var(--ease-out); }
-/* falling: eyes wide, mouth an "oh", the free arm and the legs flailing */
-.mascot.is-falling .mascot__smile, .mascot.is-caught .mascot__smile { display: none; }
-.mascot.is-falling .mascot__oh, .mascot.is-caught .mascot__oh { display: inline; }
-.mascot.is-falling .mascot__eye, .mascot.is-caught .mascot__eye { transform: scale(1.6); }
-.mascot.is-falling .mascot__arm { animation: mascot-flail 160ms var(--ease-in-out) infinite alternate; }
-.mascot.is-falling .mascot__leg--l { animation: mascot-kick 140ms var(--ease-in-out) infinite alternate; }
-.mascot.is-falling .mascot__leg--r { animation: mascot-kick 140ms var(--ease-in-out) infinite alternate-reverse; }
-/* caught: the arm stretches with the jolt, then a wild swing that dies down while he keeps flailing, then calm */
-.mascot.is-caught svg { animation: mascot-jolt 320ms var(--ease-out); }
-.mascot.is-caught .mascot__swing { animation: mascot-catch 1.9s var(--ease-in-out); }
-.mascot.is-caught .mascot__arm { animation: mascot-flail 170ms var(--ease-in-out) 8 alternate; }
-.mascot.is-caught .mascot__leg--l { animation: mascot-kick 150ms var(--ease-in-out) 9 alternate; }
-.mascot.is-caught .mascot__leg--r { animation: mascot-kick 150ms var(--ease-in-out) 9 alternate-reverse; }
-/* flying between letters or leaping in: wide-eyed but grinning, reaching ahead, legs tucked */
-.mascot.is-flying .mascot__eye { transform: scale(1.35); }
-.mascot.is-flying .mascot__arm { transform: rotate(-145deg); }
-.mascot.is-flying .mascot__leg--l { transform: rotate(-30deg); }
-.mascot.is-flying .mascot__leg--r { transform: rotate(-36deg); }
-/* a happy catch: a jolt and a swing with the momentum, but he keeps smiling */
-.mascot.is-landed svg { animation: mascot-jolt 320ms var(--ease-out); }
-.mascot.is-landed .mascot__swing { animation: mascot-catch 1.9s var(--ease-in-out); }
-.mascot.is-landed.is-from-left .mascot__swing { animation-name: mascot-catch-l; }
-/* lowering himself on a thread: one slow twirl on the way down, timed to the descent */
-.mascot__thread { display: none; stroke-width: 1; }
-.mascot.is-abseiling .mascot__thread { display: inline; }
-.mascot.is-abseiling .mascot__swing { animation: mascot-twirl 1.7s var(--ease-in-out) both; }
-@keyframes mascot-swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
-@keyframes mascot-wave { 0% { transform: none; } 18% { transform: rotate(-150deg); } 34% { transform: rotate(-120deg); } 50% { transform: rotate(-155deg); } 66% { transform: rotate(-120deg); } 82% { transform: rotate(-150deg); } 100% { transform: none; } }
-@keyframes mascot-flail { from { transform: rotate(-170deg); } to { transform: rotate(-100deg); } }
-@keyframes mascot-kick { from { transform: rotate(-28deg); } to { transform: rotate(24deg); } }
-@keyframes mascot-jolt { 0% { transform: scale(0.88, 1.18); } 55% { transform: scale(1.04, 0.95); } 100% { transform: none; } }
-@keyframes mascot-catch { 0% { transform: rotate(0); } 9% { transform: rotate(34deg); } 22% { transform: rotate(-27deg); } 36% { transform: rotate(19deg); } 50% { transform: rotate(-12deg); } 64% { transform: rotate(7deg); } 78% { transform: rotate(-4deg); } 90% { transform: rotate(2deg); } 100% { transform: rotate(-5deg); } }
-@keyframes mascot-catch-l { 0% { transform: rotate(0); } 9% { transform: rotate(-34deg); } 22% { transform: rotate(27deg); } 36% { transform: rotate(-19deg); } 50% { transform: rotate(12deg); } 64% { transform: rotate(-7deg); } 78% { transform: rotate(4deg); } 90% { transform: rotate(-2deg); } 100% { transform: rotate(-5deg); } }
-@keyframes mascot-twirl { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
+/* Prajit in ink, leaning in from the bottom-right corner; he ducks out of frame while the work is open */
+.portrait { position: fixed; right: 0; bottom: 0; z-index: var(--z-sticky); pointer-events: none; overflow: hidden; color: var(--color-ink);
+  height: clamp(170px, 27vh, 300px); aspect-ratio: 921 / 720; }
+.portrait__art { display: block; overflow: visible; width: 100%; height: 100%; transform: translate(11.3%, 2%); transition: transform 420ms var(--ease-in); }
+.portrait.is-ducked .portrait__art { transform: translate(11.3%, 104%); }
+.portrait:not(.is-ducked) .portrait__art { transition-timing-function: var(--ease-out); }
+.portrait.is-nodding .portrait__art { animation: portrait-nod 560ms var(--ease-in-out); }
+.portrait .p-back { fill: var(--color-paper); }   /* his silhouette in the page colour, so nothing shows through him */
+.portrait .p-ink, .portrait__white { fill: currentColor; }
+.portrait .p-iris { fill: var(--color-paper); }
+.portrait .p-glint { fill: currentColor; }
+.portrait__pupil circle { transform-box: fill-box; transform-origin: center; transition: transform var(--dur-micro) var(--ease-out); }
+.portrait.is-wide .portrait__pupil circle { transform: scale(1.3); }
+.portrait.is-blinking .portrait__pupil circle { transform: scaleY(0.12); transition-duration: 60ms; }
+.portrait .p-arm:not([transform]) { visibility: hidden; }   /* the waving arm waits below the frame */
+.portrait .p-arm .p-ink { fill-rule: evenodd; }   /* the hand is traced as closed outlines, so its palm stays open */
+.portrait .p-blow { opacity: 0; }
+.portrait .p-lip { fill: var(--color-paper); stroke: currentColor; stroke-width: 6; }
+.portrait .p-wind { fill: none; stroke: currentColor; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.portrait.is-blowing .p-blow { animation: portrait-blow 1.3s var(--ease-in-out); }
+.portrait.is-blowing .p-wind { animation: portrait-wind 1s var(--ease-out) 240ms; }
+@keyframes portrait-blow { 0%, 100% { opacity: 0; } 15%, 80% { opacity: 1; } }
+@keyframes portrait-wind { 0% { stroke-dashoffset: 1; opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+.portrait__hand { position: fixed; z-index: var(--z-sticky); pointer-events: none; color: var(--color-ink); opacity: 0; transform-origin: 32% 8%; }
+.portrait__hand svg { display: block; width: 100%; height: auto; fill: var(--color-paper); stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.portrait__ring { position: absolute; left: 32%; top: 8%; width: 32px; height: 32px; translate: -50% -50%; border: 1.5px solid currentColor; border-radius: 50%; opacity: 0; }
+.portrait__hand.is-pressing { animation: portrait-press 600ms var(--ease-out) forwards; }
+.portrait__hand.is-pressing .portrait__ring { animation: portrait-ring 420ms var(--ease-out) 260ms forwards; }
+@keyframes portrait-nod { 0%, 100% { transform: translate(11.3%, 2%); } 35% { transform: translate(11.3%, calc(2% + 4px)) rotate(-1.5deg); } 70% { transform: translate(11.3%, calc(2% - 1px)); } }
+@keyframes portrait-press { 0% { opacity: 0; transform: translate(36px, 40px) rotate(-14deg); } 40% { opacity: 1; transform: none; } 55% { transform: scale(0.84); } 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(10px, 14px); } }
+@keyframes portrait-ring { from { opacity: 0.9; transform: scale(0.3); } to { opacity: 0; transform: scale(1.5); } }
+@media (max-width: 40rem), (hover: none) { .portrait, .portrait__hand, .chalk, .chalk__arrow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .portrait__art { transition: none; } .portrait.is-nodding .portrait__art, .portrait__hand.is-pressing { animation: none; } }
 /* the chalk introduction: small handwriting written out line by line, then the arrow drawn to him */
-.chalk { position: absolute; z-index: var(--z-sticky); pointer-events: none; margin: 0; max-width: none; white-space: nowrap;
+.chalk { position: fixed; z-index: var(--z-sticky); pointer-events: none; margin: 0; max-width: none; white-space: nowrap;
   font-family: var(--font-chalk); font-size: var(--text-md); line-height: 1.35; color: var(--color-chalk); filter: url(#chalk); transform: rotate(-2deg); }
 .chalk__line { display: block; }
-.chalk__arrow { position: absolute; z-index: var(--z-sticky); pointer-events: none; overflow: visible; }
+.chalk__arrow { position: fixed; z-index: var(--z-sticky); pointer-events: none; overflow: visible; }
 .chalk__arrow path { fill: none; stroke: var(--color-chalk); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
 .chalk.is-writing .chalk__line { clip-path: inset(0 100% 0 0); animation: chalk-write 560ms linear calc(var(--i) * 620ms + 200ms) forwards; }
-.chalk__arrow.is-writing path { stroke-dashoffset: 1; animation: chalk-draw 520ms var(--ease-out) 2100ms forwards; }
+.chalk__arrow.is-writing path { stroke-dashoffset: 1; animation: chalk-draw 520ms var(--ease-out) var(--draw-at, 820ms) forwards; }
+.chalk, .chalk__arrow { transition: opacity 400ms var(--ease-out); }
+.chalk.is-gone, .chalk__arrow.is-gone { opacity: 0; }
 @keyframes chalk-write { to { clip-path: inset(0 -4% 0 0); } }
 @keyframes chalk-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .chalk.is-writing .chalk__line { clip-path: none; animation: none; } .chalk__arrow.is-writing path { stroke-dashoffset: 0; animation: none; } }
-@media (prefers-reduced-motion: reduce) { .mascot__swing, .mascot.is-waving .mascot__arm, .mascot svg, .mascot__arm, .mascot__leg--l, .mascot__leg--r { animation: none !important; } }
